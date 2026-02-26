@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Content Update</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #content {
+      margin: 20px;
+      font-size: 1.2em;
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Webpage Example</h1>
+  <div id="content">Click the button to update this text!</div>
+  <button id="updateBtn">Update Content</button>
+
+  <script>
+    // Array of sample messages
+    const messages = [
+      "Hello, world!",
+      "JavaScript makes webpages dynamic!",
+      "You clicked the button!",
+      "DOM manipulation is powerful!",
+      "Content updated successfully!"
+    ];
+
+    // Get references to DOM elements
+    const contentDiv = document.getElementById("content");
+    const button = document.getElementById("updateBtn");
+
+    // Add event listener to button
+    button.addEventListener("click", () => {
+      // Pick a random message
+      const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+      // Update the content
+      contentDiv.textContent = randomMessage;
+    });
+  </script>
+</body>
+</html>
